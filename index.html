@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Operación PAU 2026 - Objetivo Junio</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Stardos+Stencil:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --army-green: #4b5320;
+            --olive-drab: #3d441e;
+            --spanish-gold: #c6a664;
+            --spanish-red: #aa3838;
+            --camo-text: #d2d2c0;
+        }
+
+        body {
+            background-color: #1a1a10;
+            background-image: 
+                radial-gradient(circle, rgba(0,0,0,0) 0%, rgba(0,0,0,0.4) 100%),
+                url('https://www.transparenttextures.com/patterns/carbon-fibre.png');
+            color: var(--camo-text);
+            font-family: 'Special+Elite', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+            overflow-x: hidden;
+        }
+
+        .command-center {
+            border: 4px solid var(--army-green);
+            background: rgba(45, 51, 24, 0.9);
+            padding: 3rem;
+            border-radius: 5px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8), inset 0 0 15px rgba(0,0,0,0.5);
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+        }
+
+        .command-center::before {
+            content: "";
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            right: 10px;
+            bottom: 10px;
+            border: 1px solid rgba(200, 166, 100, 0.2);
+            pointer-events: none;
+        }
+
+        h1 {
+            font-family: 'Stardos Stencil', sans-serif;
+            font-size: 3.5rem;
+            color: var(--spanish-gold);
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 2px 2px 0px var(--olive-drab);
+        }
+
+        .sub-header {
+            border-top: 2px solid var(--spanish-red);
+            border-bottom: 2px solid var(--spanish-red);
+            padding: 5px 0;
+            margin-bottom: 2rem;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        #countdown {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 2.5rem;
+        }
+
+        .time-block {
+            background: #12140a;
+            padding: 1.5rem;
+            border-radius: 3px;
+            min-width: 80px;
+            border: 1px solid var(--spanish-gold);
+        }
+
+        .time-number {
+            font-size: 3rem;
+            display: block;
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .time-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--spanish-gold);
+        }
+
+        .intel-report {
+            background: rgba(0,0,0,0.3);
+            padding: 2rem;
+            border-left: 5px solid var(--spanish-gold);
+            text-align: left;
+            margin-top: 1rem;
+            min-height: 120px;
+            display: flex;
+            align-items: center;
+        }
+
+        #motivation-quote {
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.4;
+        }
+
+        .stamp {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            transform: rotate(-15deg);
+            border: 3px solid var(--spanish-red);
+            color: var(--spanish-red);
+            padding: 5px 10px;
+            font-weight: bold;
+            opacity: 0.6;
+            border-radius: 5px;
+            text-transform: uppercase;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            .time-number { font-size: 1.8rem; }
+            .time-block { min-width: 50px; padding: 0.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="command-center">
+        <h1>Operación PAU 2026</h1>
+        <div class="sub-header">Misión: Éxito en Matemáticas y Física | 4 de Junio, 08:00h</div>
+        
+        <div id="countdown">
+            <div class="time-block">
+                <span class="time-number" id="days">00</span>
+                <span class="time-label">Días</span>
+            </div>
+            <div class="time-block">
+                <span class="time-number" id="hours">00</span>
+                <span class="time-label">Horas</span>
+            </div>
+            <div class="time-block">
+                <span class="time-number" id="minutes">00</span>
+                <span class="time-label">Min</span>
+            </div>
+            <div class="time-block">
+                <span class="time-number" id="seconds">00</span>
+                <span class="time-label">Seg</span>
+            </div>
+        </div>
+
+        <div class="intel-report">
+            <p id="motivation-quote">"Cargando órdenes del Alto Mando..."</p>
+        </div>
+
+        <div class="stamp">Clasificado: Apto</div>
+    </div>
+
+    <script>
+        // Configuración de la fecha objetivo
+        const targetDate = new Date("June 4, 2026 08:00:00").getTime();
+
+        // Frases de motivación estilo militar
+        const quotes = [
+            "¡Soldado! Una integral no es más que terreno conquistado paso a paso. ¡No retrocedas!",
+            "La Física no es tu enemiga, es la ley del campo de batalla. Domina el vector, domina la guerra.",
+            "¿Cansado? El sudor en el estudio es sangre ahorrada en el examen. ¡Continúa!",
+            "¡En este escritorio no se rinde nadie! Despeja esa X como si fuera una posición enemiga.",
+            "La excelencia es un hábito, no un acto. Repite ese problema hasta que la gravedad te pida permiso.",
+            "Matemáticas: Precisión. Física: Potencia. Tú: La victoria absoluta. ¡A por ello!",
+            "Si Newton pudo ver más lejos es porque se subió a hombros de gigantes. ¡Tú eres el siguiente gigante!",
+            "Disciplina es hacer lo que hay que hacer, cuando hay que hacerlo, aunque no tengas ganas. ¡Estudia!",
+            "El examen de la PAU es solo una maniobra más. Tú ya has ganado en el entrenamiento diario."
+        ];
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = targetDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days.toString().padStart(2, '0');
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+
+            if (distance < 0) {
+                clearInterval(interval);
+                document.querySelector(".sub-header").innerText = "¡EN COMBATE! - MUCHA SUERTE";
+            }
+        }
+
+        function changeQuote() {
+            const quoteElement = document.getElementById("motivation-quote");
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            quoteElement.innerText = randomQuote;
+        }
+
+        const interval = setInterval(updateCountdown, 1000);
+        setInterval(changeQuote, 10000); // Cambia la frase cada 10 segundos
+        
+        updateCountdown();
+        changeQuote();
+    </script>
+</body>
+</html>
